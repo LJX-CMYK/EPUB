@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.demo.repository.RecordMapper">
+
+    <insert id="insertRecord" parameterType="com.example.demo.entity.Record"
+            useGeneratedKeys="true" keyProperty="ID">
+        INSERT INTO record (chapter,account,page,bookname)
+        VALUES (#{chapter}, #{account}, #{page},#{bookname})
+    </insert>
+
+    <resultMap id="RecordResultMap" type="com.example.demo.entity.Record">
+        <id column="id" property="ID"/>
+        <result column="chapter" property="chapter"/>
+        <result column="account" property="account"/>
+        <result column="page" property="page"/>
+        <result column="bookname" property="bookname"/>
+    </resultMap>
+
+    <select id="findbooknameByAccount" resultType="String">
+        SELECT bookname FROM record
+        WHERE account = #{account}
+    </select>
+    <select id="findChapterByAccountAndBookname" resultType="String">
+        SELECT chapter FROM record
+        WHERE bookname = #{bookname} and account =#{account}
+    </select>
+
+    <delete id="deleteRecordByAccount">
+        DELETE FROM record
+        WHERE  account =#{account}
+    </delete>
+    <delete id="deleteRecordByBookname">
+        DELETE FROM record
+        WHERE  bookname  in  <foreach collection="bookname" item="item" open="(" separator="," close=")">
+        #{item}
+    </foreach> AND account=#{account}
+    </delete>
+    <update id="UpdateChapterByAccountAndbookname">
+        UPDATE record
+        SET
+          chapter=#{chapter}
+        WHERE bookname = #{bookname} and account=#{account}
+    </update>
+</mapper>

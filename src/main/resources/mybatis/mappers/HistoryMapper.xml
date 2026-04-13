@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.demo.repository.HistoryMapper">
+    <insert id="insertHistory" parameterType="com.example.demo.entity.History"
+            useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO history (user,bookname,save)
+        VALUES (#{user}, #{bookname}, #{save})
+    </insert>
+
+    <resultMap id="HistoryResultMap" type="com.example.demo.entity.History">
+        <id column="id" property="id"/>
+        <result column="user" property="user"/>
+        <result column="bookname" property="bookname"/>
+        <result column="save" property="save"/>
+    </resultMap>
+
+    <select id="findAll" resultMap="HistoryResultMap">
+        SELECT * FROM history
+    </select>
+
+    <select id="existsByUserAndBookname" resultType="int">
+        SELECT COUNT(*)>0 FROM history
+        WHERE bookname= #{bookname} and user =#{user}
+    </select>
+
+    <select id="findbooknameByUser" resultType="String">
+        SELECT bookname FROM history
+        WHERE user = #{user}
+    </select>
+
+    <select id="findSaveByUserAndBookname" resultMap="HistoryResultMap">
+        SELECT save FROM history
+        WHERE bookname = #{bookname} and user =#{user}
+    </select>
+
+    <delete id="deleteHistoryByBooknameAndUser">
+        DELETE FROM history
+        WHERE user =#{user} and bookname = #{bookname}
+    </delete>
+
+    <delete id="deleteHistoryByUser">
+        DELETE FROM history
+        WHERE  user =#{user}
+    </delete>
+
+</mapper>

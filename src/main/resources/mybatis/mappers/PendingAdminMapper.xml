@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.demo.repository.PendingAdminMapper">
+
+    <insert id="insertPendingAdmin" parameterType="com.example.demo.entity.PendingAdmin"
+            useGeneratedKeys="true" keyProperty="ID">
+        INSERT INTO pendingadmin (admin, password)
+        VALUES (#{admin}, #{password})
+    </insert>
+
+    <resultMap id="PendingAdminResultMap" type="com.example.demo.entity.PendingAdmin">
+        <id column="id" property="ID"/>
+        <result column="admin" property="admin"/>
+        <result column="password" property="password"/>
+    </resultMap>
+
+    <select id="findAll" resultMap="PendingAdminResultMap">
+        SELECT * FROM pendingadmin
+    </select>
+
+    <select id="existsByAdmin" resultType="int">
+        SELECT COUNT(*) > 0 FROM pendingadmin
+        WHERE admin = #{admin}
+    </select>
+
+
+    <select id="findByAdminAndPassword" resultMap="PendingAdminResultMap">
+        SELECT * FROM pendingadmin
+        WHERE admin = #{admin} and password =#{password}
+    </select>
+
+
+
+    <delete id="deleteUserByAdmin">
+        DELETE FROM pendingadmin
+        WHERE admin = #{admin}
+    </delete>
+
+
+    <update id="UpdatePasswordByAdmin">
+        UPDATE pendingadmin
+        SET
+           password=#{password}
+        WHERE admin = #{admin}
+    </update>
+</mapper>

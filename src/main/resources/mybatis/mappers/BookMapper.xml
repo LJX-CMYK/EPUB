@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.demo.repository.BookMapper">
+
+    <insert id="insertBook" parameterType="com.example.demo.entity.Booktable"
+            useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO book (bookname,url,bookdata,txt)
+        VALUES (#{book.bookname}, #{book.url}, #{book.bookdata}, #{book.txt})
+    </insert>
+
+    <resultMap id="BookResultMap" type="com.example.demo.entity.Booktable">
+        <id column="id" property="id"/>
+        <result column="bookname" property="bookname"/>
+        <result column="url" property="url"/>
+        <result column="bookdata" property="bookdata"/>
+        <result column="txt" property="txt"/>
+    </resultMap>
+
+    <select id="findAllBook" resultMap="BookResultMap">
+        SELECT * FROM book
+    </select>
+
+    <select id="existsByBookname" resultType="int">
+        SELECT COUNT(*)>0 FROM book
+        WHERE bookname= #{bookname}
+    </select>
+
+    <select id="findUrlByBookname" resultType="String">
+        SELECT url FROM book
+        WHERE bookname = #{bookname}
+    </select>
+
+    <select id="findTxtByBookname" resultType="String">
+        SELECT txt FROM book
+        WHERE bookname = #{bookname}
+    </select>
+
+    <select id="findBooktableByBookname" resultMap="BookResultMap">
+        SELECT * FROM book
+        WHERE bookname = #{bookname}
+    </select>
+
+    <select id="findBooktablesByBookname" resultMap="BookResultMap">
+        SELECT * FROM book
+        WHERE bookname LIKE CONCAT('%',#{bookname},'%')
+    </select>
+
+    <delete id="deleteBooktableByBookname">
+        DELETE FROM book
+        WHERE bookname = #{bookname}
+    </delete>
+
+    <update id="UpdateBookByBookname">
+        UPDATE book
+        SET
+        bookname = #{newbookname},
+        url = #{url},
+        bookdata = #{bookdata},
+        txt = #{txt}
+        WHERE bookname = #{bookname}
+    </update>
+
+</mapper>
